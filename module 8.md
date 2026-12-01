@@ -16,16 +16,40 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    if (n >= 71 && n <= 79) {
+        switch (n) {
+            case 71: printf("seventy one\n"); break;
+            case 72: printf("seventy two\n"); break;
+            case 73: printf("seventy three\n"); break;
+            case 74: printf("seventy four\n"); break;
+            case 75: printf("seventy five\n"); break;
+            case 76: printf("seventy six\n"); break;
+            case 77: printf("seventy seven\n"); break;
+            case 78: printf("seventy eight\n"); break;
+            case 79: printf("seventy nine\n"); break;
+        }
+    } 
+    else if (n > 79) {
+        printf("Greater than 79\n");
+    }
+
+    return 0;
+}
+```
 
 
 
 Output:
 
 
-//paste your output here
-
+<img width="652" height="298" alt="564531709-55ddacbf-bc4c-416d-8f5f-d45333299ff2" src="https://github.com/user-attachments/assets/2169f891-2ea8-4d05-a4fe-d90e41d425b7" />
 
 
 
@@ -47,7 +71,28 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+int main() {
+    char str[1000];
+    int freq[10] = {0};
+
+    scanf("%s", str);
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] >= '0' && str[i] <= '9')
+            freq[str[i] - '0']++;
+    }
+
+    for (int i = 0; i < 10; i++)
+        printf("%d ", freq[i]);
+
+    return 0;
+}
+
+```
+
 
 
 
@@ -55,7 +100,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="786" height="223" alt="564531834-064b5aa2-590a-48b2-92de-13e095883eac" src="https://github.com/user-attachments/assets/29c8cb3d-c89b-4c4e-8caf-477826f1fdf8" />
+
 
 
 
@@ -84,7 +130,59 @@ Free the memory allocated for each string in s Free the memory allocated for s
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+void swap(char **a, char **b) {
+    char *temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int next_permutation(char *arr[], int n) {
+    int i = n - 2;
+    while (i >= 0 && strcmp(arr[i], arr[i + 1]) >= 0)
+        i--;
+    if (i < 0)
+        return 0;
+    int j = n - 1;
+    while (strcmp(arr[i], arr[j]) >= 0)
+        j--;
+    swap(&arr[i], &arr[j]);
+    for (int l = i + 1, r = n - 1; l < r; l++, r--)
+        swap(&arr[l], &arr[r]);
+    return 1;
+}
+
+int compare(const void *a, const void *b) {
+    return strcmp(*(const char **)a, *(const char **)b);
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+    char **arr = (char **)malloc(n * sizeof(char *));
+    for (int i = 0; i < n; i++) {
+        arr[i] = (char *)malloc(101 * sizeof(char)); 
+        scanf("%s", arr[i]);
+    }
+        qsort(arr, n, sizeof(char *), compare);
+    
+    do {
+        for (int i = 0; i < n; i++)
+            printf("%s%c", arr[i], i == n - 1 ? '\n' : ' ');
+    } while (next_permutation(arr, n));
+    for (int i = 0; i < n; i++)
+        free(arr[i]);
+    free(arr);
+    
+    return 0;
+}
+
+
+```
 
 
 
@@ -92,7 +190,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="558" height="442" alt="564531982-b36a0dc9-ec57-4490-8166-c0b98a0046d3" src="https://github.com/user-attachments/assets/0f02f5a1-ceb1-4e77-a5bd-c856574f30f5" />
+
 
 
 
@@ -117,15 +216,40 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+void printPattern(int n) {
+    int size = 2 * n - 1;
+    for (int i = 0; i < size; i++) 
+    {
+
+        for (int j = 0; j < size; j++) 
+        {
+            int value = n - (i < j ? (i < size - j - 1 ? i : size - j - 1) : (j < size - i - 1 ? j : size - i - 1));
+            printf("%d ", value);
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+    printPattern(n);
+    return 0;
+}
+
+```
+
 
 
 
 
 Output:
 
+<img width="741" height="958" alt="564532615-bfc0a94b-759b-484f-8112-0964c093d9bd" src="https://github.com/user-attachments/assets/f83b3410-e9f6-4efb-8ad7-c749ff4a9cf9" />
 
-//paste your output here
 
 
 
@@ -156,15 +280,30 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+void square();
+int main(){
+    square();
+    return 0;
+}
+void square(){
+    int a;
+    scanf("%d",&a);
+    float ans = a*a;
+    printf("The square of %d is : %.2f",a,ans);
+}
+
+```
+
 
 
 
 
 Output:
 
+<img width="938" height="301" alt="564532916-1a70641a-deda-4234-ad5a-670df608ff85" src="https://github.com/user-attachments/assets/e05b704f-76bc-4def-a2cb-4fbf0ffb33a1" />
 
-//paste your output here
 
 
 
@@ -173,26 +312,6 @@ Output:
 
 Result:
 Thus, the program is verified successfully
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
