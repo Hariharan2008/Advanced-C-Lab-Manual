@@ -32,6 +32,8 @@ void square(){
 
 Output:
 
+
+
 <img width="302" height="419" alt="493269550-8954e57d-9340-457c-8232-5bfb3126052b" src="https://github.com/user-attachments/assets/6d6235b5-ad0f-4821-bc9b-a468064d35d4" />
 
 
@@ -72,6 +74,9 @@ void push (char data)
 
 
 Output:
+
+
+
 <img width="410" height="442" alt="493269720-f6e32b5b-9fb3-4355-84cf-d73d9b785813" src="https://github.com/user-attachments/assets/c85fa06a-156f-4903-a52d-5ec709bec069" />
 
 
@@ -118,6 +123,8 @@ void display()
 
 Output:
 
+
+
 <img width="576" height="425" alt="493269834-1d8a244b-563a-4907-932b-aad66d526847" src="https://github.com/user-attachments/assets/f8f0f5f5-35eb-4bc6-8dfc-10e29b1f9361" />
 
 
@@ -157,7 +164,11 @@ void enqueue(float data)
 
 Output:
 
+
+
 <img width="651" height="361" alt="493269928-396fe86a-2dff-4fdc-aab4-fc609dd7ce16" src="https://github.com/user-attachments/assets/69e7865a-2634-47ef-9976-f0be90bae0d7" />
+
+
 
 
 Result:
@@ -208,6 +219,8 @@ void dequeue()
 
 
 Output:
+
+
 
 <img width="654" height="524" alt="493270092-8f9ee966-6fdd-4b0b-9047-27ad44abefa5" src="https://github.com/user-attachments/assets/99df67f6-d4cf-4070-85c1-c9f78d518423" />
 
